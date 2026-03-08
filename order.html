@@ -1,16 +1,8 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Noor’s Home Kitchen | Homemade meals</title>
-  <meta name="description" content="Noor’s Home Kitchen — homemade meals, weekly specials and small catering orders." />
-  <link rel="stylesheet" href="styles.css" />
-  <script defer src="app.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Noor’s Home Kitchen | Order Online</title><meta name="description" content="Order online from Noor’s Home Kitchen." />
+<link rel="stylesheet" href="styles.css" /><script defer src="app.js"></script></head>
+<body><a class="skip-link" href="#main">Skip to content</a><header>
   <div class="container navbar">
     <a class="brand" href="index.html" aria-label="Noor’s Home Kitchen">
       <div class="logo" aria-hidden="true"></div>
@@ -21,11 +13,11 @@
     </a>
     <nav aria-label="Primary navigation">
       <ul>
-        <li><a href="index.html" data-i18n="nav_home" aria-current="page">nav_home</a></li>
+        <li><a href="index.html" data-i18n="nav_home">nav_home</a></li>
         <li><a href="menu.html" data-i18n="nav_menu">nav_menu</a></li>
         <li><a href="about.html" data-i18n="nav_about">nav_about</a></li>
         <li><a href="contact.html" data-i18n="nav_contact">nav_contact</a></li>
-        <li><a href="order.html" data-i18n="nav_order">nav_order</a></li>
+        <li><a href="order.html" data-i18n="nav_order" aria-current="page">nav_order</a></li>
       </ul>
     </nav>
     <div class="controls">
@@ -34,40 +26,38 @@
     </div>
   </div>
 </header>
-  <main id="main">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-card">
-          <span class="kicker">✨ <b data-i18n="tagline">Homemade flavours, crafted with care</b></span>
-          <h2 data-i18n="hero_title">Noor’s Home Kitchen</h2>
-          <p data-i18n="hero_subtitle">Fresh, comforting homemade meals — perfect for busy days, family dinners, and small catering orders.</p>
-          <div class="hero-actions">
-            <a class="btn" href="menu.html" data-i18n="hero_cta_menu">View menu</a>
-            <a class="btn primary" href="order.html" data-i18n="hero_cta_order">Order now</a>
-          </div>
-          <div class="note"><span aria-hidden="true">📍</span><span><strong>Tip:</strong> Add your city/area and order cut-off times here for clarity.</span></div>
+<main id="main"><section class="hero"><div class="container hero-card">
+<span class="kicker">🛒 <b data-i18n="order_kicker">Order online</b></span>
+<h2 data-i18n="order_title">Build your order</h2>
+<p data-i18n="order_subtitle">Add items to your cart, then checkout. We’ll confirm availability and timing.</p>
+<div class="grid" style="grid-template-columns:1.2fr .8fr; gap:14px; margin-top:14px;">
+  <div class="card"><div class="section-title" style="margin-bottom:10px;"><h3 data-i18n="order_menu_title">Menu items</h3><p data-i18n="order_menu_hint">Tap “Add” to put items in your cart.</p></div>
+    <div id="productList" class="menu-list" style="grid-template-columns:1fr; gap:12px;"></div>
+    <div class="note" data-i18n="order_note">Tip: You can customize spice level and dietary notes during checkout.</div>
+  </div>
+  <div class="card"><div class="section-title" style="margin-bottom:10px;"><h3 data-i18n="cart_title">Your cart</h3><p><span data-i18n="cart_items">Items</span>: <b id="cartCount">0</b></p></div>
+    <div id="cartList" style="display:flex; flex-direction:column; gap:10px;"></div>
+    <div style="display:flex; justify-content:space-between; margin-top:12px; padding-top:12px; border-top:1px solid var(--border);"><span data-i18n="cart_total">Estimated total</span><b id="cartTotal">CHF 0.00</b></div>
+    <div style="margin-top:16px;"><h3 data-i18n="checkout_title">Checkout</h3>
+      <form id="orderForm" class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="hidden" name="order_summary" id="orderSummary" />
+        <div><label for="custName" data-i18n="form_name">Name</label><input id="custName" name="name" type="text" required /></div>
+        <div><label for="custEmail" data-i18n="form_email">Email</label><input id="custEmail" name="email" type="email" required /></div>
+        <div class="full"><label for="custPhone" data-i18n="form_phone">Phone (optional)</label><input id="custPhone" name="phone" type="tel" placeholder="+41 ..." /></div>
+        <div class="full"><label for="fulfillment" data-i18n="fulfillment">Pickup or delivery?</label>
+          <select id="fulfillment" name="fulfillment" required><option value="" selected disabled>—</option><option value="pickup" data-i18n="pickup">Pickup</option><option value="delivery" data-i18n="delivery">Delivery</option></select>
         </div>
-        <aside class="hero-aside" aria-label="Highlights">
-          <div class="badge"><div class="dot" aria-hidden="true"></div><div><h3 data-i18n="badge1_title">Weekly specials</h3><p data-i18n="badge1_text">Seasonal dishes and rotating favourites. Ask what’s cooking this week.</p></div></div>
-          <div class="badge"><div class="dot" aria-hidden="true" style="background: var(--brand2); box-shadow: 0 0 0 6px rgba(34,197,94,.12);"></div><div><h3 data-i18n="badge2_title">Small catering</h3><p data-i18n="badge2_text">Trays & family-style portions for gatherings, meetings, and celebrations.</p></div></div>
-          <div class="badge"><div class="dot" aria-hidden="true" style="background:#60a5fa; box-shadow: 0 0 0 6px rgba(96,165,250,.12);"></div><div><h3 data-i18n="badge3_title">Made with care</h3><p data-i18n="badge3_text">Made-to-order whenever possible. Ingredients vary based on availability.</p></div></div>
-        </aside>
+        <div class="full"><label for="dateTime" data-i18n="desired_time">Desired date/time</label><input id="dateTime" name="desired_time" type="text" placeholder="e.g., Tue 18:30" required /></div>
+        <div class="full"><label for="notes" data-i18n="order_notes">Notes (spice, allergies, address)</label><textarea id="notes" name="notes" placeholder="Spice level, allergies, delivery address, etc."></textarea></div>
+        <div class="full" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;"><button class="btn primary" type="submit" id="submitOrderBtn" data-i18n="place_order">Place order</button><button class="btn" type="button" id="clearCartBtn" data-i18n="clear_cart">Clear cart</button></div>
+        <div class="note" id="orderStatus" style="display:none;"></div>
+      </form>
+      <div class="note" style="margin-top:12px;"><span data-i18n="payment_hint">Optional:</span> <a href="https://buy.stripe.com/YOUR_PAYMENT_LINK" target="_blank" rel="noopener"><span data-i18n="pay_now">Pay now</span></a>
+        <div style="margin-top:8px; color:var(--muted); font-size:13px;" data-i18n="payment_explain">Use a Stripe Payment Link if you want customers to pay online. Otherwise, confirm and collect payment upon pickup/delivery.</div>
       </div>
-    </section>
-    <section>
-      <div class="container">
-        <div class="section-title"><h3 data-i18n="section_features_title">What we offer</h3><p data-i18n="section_features_sub">Simple, tasty, and flexible options.</p></div>
-        <div class="grid">
-          <div class="card"><h4 data-i18n="feature1_title">Homemade meals</h4><p data-i18n="feature1_text">Comfort food made in small batches for freshness.</p><div class="pill">🍲 Small batches</div></div>
-          <div class="card"><h4 data-i18n="feature2_title">Pickup / Delivery</h4><p data-i18n="feature2_text">Local pickup and delivery options (based on area & schedule).</p><div class="pill">🚗 Flexible</div></div>
-          <div class="card"><h4 data-i18n="feature3_title">Custom requests</h4><p data-i18n="feature3_text">Dietary preferences? Spice level? Tell us what you need.</p><div class="pill">🌶️ Your choice</div></div>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div class="container footer-row"><span>© <span id="year"></span> Noor’s Home Kitchen. <span data-i18n="footer_rights">All rights reserved.</span></span><span>Built bilingual: EN/FR</span></div>
-    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  </footer>
-</body>
-</html>
+    </div>
+  </div>
+</div>
+</div></section></main>
+<footer><div class="container footer-row"><span>© <span id="year"></span> Noor’s Home Kitchen. <span data-i18n="footer_rights">All rights reserved.</span></span><span>info@noorshomekitchen.com</span></div>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script></footer></body></html>

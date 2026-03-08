@@ -1,84 +1,302 @@
-/* Noor's Home Kitchen - Responsive bilingual site */
-:root{
-  --bg:#0b0f14;
-  --surface:#111827;
-  --card:#0f172a;
-  --text:#e5e7eb;
-  --muted:#9ca3af;
-  --brand:#f59e0b;
-  --brand2:#22c55e;
-  --border:rgba(255,255,255,.10);
-  --shadow: 0 16px 50px rgba(0,0,0,.45);
-  --radius: 18px;
-  --max: 1100px;
-  --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+// Noor's Home Kitchen - bilingual (EN/FR) + simple cart + checkout email submission
+const i18n = {
+  en: {
+    nav_home: "Home",
+    nav_menu: "Menu",
+    nav_about: "About",
+    nav_contact: "Contact",
+    nav_order: "Order",
+    brand_name: "Noor’s Home Kitchen — When it’s spicy, it’s always nicey",
+
+    tagline: "Homemade flavours, crafted with care",
+
+    hero_title: "Noor’s Home Kitchen",
+    hero_subtitle: "Fresh, comforting homemade meals — perfect for busy days, family dinners, and small catering orders.",
+    hero_cta_menu: "View menu",
+    hero_cta_order: "Order now",
+
+    badge1_title: "Weekly specials",
+    badge1_text: "Seasonal dishes and rotating favourites. Ask what’s cooking this week.",
+    badge2_title: "Small catering",
+    badge2_text: "Trays & family-style portions for gatherings, meetings, and celebrations.",
+    badge3_title: "Made with care",
+    badge3_text: "Made-to-order whenever possible. Ingredients vary based on availability.",
+
+    section_features_title: "What we offer",
+    section_features_sub: "Simple, tasty, and flexible options.",
+    feature1_title: "Homemade meals",
+    feature1_text: "Comfort food made in small batches for freshness.",
+    feature2_title: "Pickup / Delivery",
+    feature2_text: "Local pickup and delivery options (based on area & schedule).",
+    feature3_title: "Custom requests",
+    feature3_text: "Dietary preferences? Spice level? Tell us what you need.",
+
+    section_menu_title: "Popular picks",
+    section_menu_sub: "Examples — update to match your real menu.",
+
+    section_about_title: "Our story",
+    section_about_sub: "A kitchen rooted in family recipes.",
+    about_text: "Noor’s Home Kitchen was born from a love of sharing homemade food. We focus on simple ingredients, warm spices, and recipes that feel like home — whether you’re ordering for one or feeding a crowd.",
+
+    section_contact_title: "Contact & orders",
+    section_contact_sub: "Message us and we’ll reply as soon as possible.",
+
+    form_name: "Name",
+    form_email: "Email",
+    form_phone: "Phone (optional)",
+    form_message: "Message / Order details",
+    form_send: "Send message",
+
+    contact_note: "Tip: For faster ordering, include date/time, number of portions, dietary needs, and pickup/delivery preference.",
+
+    footer_rights: "All rights reserved.",
+
+    order_kicker: "Order online",
+    order_title: "Build your order",
+    order_subtitle: "Add items to your cart, then checkout. We’ll confirm availability and timing.",
+    order_menu_title: "Menu items",
+    order_menu_hint: "Tap “Add” to put items in your cart.",
+    order_note: "Tip: You can customize spice level and dietary notes during checkout.",
+
+    cart_title: "Your cart",
+    cart_items: "Items",
+    cart_total: "Estimated total",
+    checkout_title: "Checkout",
+    fulfillment: "Pickup or delivery?",
+    pickup: "Pickup",
+    delivery: "Delivery",
+    desired_time: "Desired date/time",
+    order_notes: "Notes (spice, allergies, address)",
+    place_order: "Place order",
+    clear_cart: "Clear cart",
+
+    add: "Add",
+    remove: "Remove",
+
+    payment_hint: "Optional:",
+    pay_now: "Pay now",
+    payment_explain: "Use a Stripe Payment Link if you want customers to pay online. Otherwise, confirm and collect payment upon pickup/delivery.",
+
+    status_empty: "Your cart is empty. Add items before checkout.",
+    status_sending: "Sending your order…",
+    status_sent: "Order sent! We’ll contact you shortly to confirm.",
+    status_error: "Something went wrong. Please try again or contact us directly."
+  },
+  fr: {
+    nav_home: "Accueil",
+    nav_menu: "Menu",
+    nav_about: "À propos",
+    nav_contact: "Contact",
+    nav_order: "Commander",
+    brand_name: "Noor’s Home Kitchen",
+
+    tagline: "Saveurs maison, préparées avec soin",
+
+    hero_title: "Noor’s Home Kitchen",
+    hero_subtitle: "Des plats faits maison, réconfortants et frais — parfaits pour les journées chargées, les dîners en famille et les petites commandes traiteur.",
+    hero_cta_menu: "Voir le menu",
+    hero_cta_order: "Commander",
+
+    badge1_title: "Suggestions de la semaine",
+    badge1_text: "Plats de saison et favoris tournants. Demandez ce qui mijote cette semaine.",
+    badge2_title: "Petit traiteur",
+    badge2_text: "Plateaux & portions familiales pour réunions, événements et célébrations.",
+    badge3_title: "Préparé avec soin",
+    badge3_text: "Préparé sur commande lorsque possible. Les ingrédients varient selon la disponibilité.",
+
+    section_features_title: "Ce que nous proposons",
+    section_features_sub: "Simple, savoureux et flexible.",
+    feature1_title: "Plats faits maison",
+    feature1_text: "Cuisine réconfortante en petites quantités pour plus de fraîcheur.",
+    feature2_title: "Retrait / Livraison",
+    feature2_text: "Options de retrait et de livraison (selon la zone et l’horaire).",
+    feature3_title: "Demandes sur mesure",
+    feature3_text: "Préférences alimentaires ? Niveau d’épices ? Dites-nous ce qu’il vous faut.",
+
+    section_menu_title: "Les incontournables",
+    section_menu_sub: "Exemples — à adapter à votre vrai menu.",
+
+    section_about_title: "Notre histoire",
+    section_about_sub: "Une cuisine inspirée des recettes de famille.",
+    about_text: "Noor’s Home Kitchen est né de l’envie de partager une cuisine faite maison. Nous misons sur des ingrédients simples, des épices chaleureuses et des recettes qui rappellent la maison — que vous commandiez pour une personne ou pour un groupe.",
+
+    section_contact_title: "Contact & commandes",
+    section_contact_sub: "Écrivez-nous, nous répondrons dès que possible.",
+
+    form_name: "Nom",
+    form_email: "E-mail",
+    form_phone: "Téléphone (facultatif)",
+    form_message: "Message / Détails de la commande",
+    form_send: "Envoyer",
+
+    contact_note: "Astuce : Pour commander plus vite, indiquez date/heure, nombre de portions, besoins alimentaires et retrait/livraison.",
+
+    footer_rights: "Tous droits réservés.",
+
+    order_kicker: "Commander en ligne",
+    order_title: "Composer votre commande",
+    order_subtitle: "Ajoutez des articles au panier, puis validez. Nous confirmerons la disponibilité et l’horaire.",
+    order_menu_title: "Articles du menu",
+    order_menu_hint: "Cliquez sur « Ajouter » pour mettre au panier.",
+    order_note: "Astuce : vous pourrez préciser le niveau d’épices et les besoins alimentaires au moment de valider.",
+
+    cart_title: "Votre panier",
+    cart_items: "Articles",
+    cart_total: "Total estimé",
+    checkout_title: "Finaliser la commande",
+    fulfillment: "Retrait ou livraison ?",
+    pickup: "Retrait",
+    delivery: "Livraison",
+    desired_time: "Date/heure souhaitée",
+    order_notes: "Notes (épices, allergies, adresse)",
+    place_order: "Envoyer la commande",
+    clear_cart: "Vider le panier",
+
+    add: "Ajouter",
+    remove: "Retirer",
+
+    payment_hint: "Optionnel :",
+    pay_now: "Payer maintenant",
+    payment_explain: "Utilisez un lien de paiement Stripe si vous souhaitez le paiement en ligne. Sinon, confirmez et encaissez au retrait/livraison.",
+
+    status_empty: "Votre panier est vide. Ajoutez des articles avant de commander.",
+    status_sending: "Envoi de votre commande…",
+    status_sent: "Commande envoyée ! Nous vous contacterons rapidement pour confirmer.",
+    status_error: "Un problème est survenu. Réessayez ou contactez-nous directement."
+  }
+};
+
+function getCurrentLang(){
+  const stored = localStorage.getItem('nhk_lang');
+  if(stored==='en'||stored==='fr') return stored;
+  const navLang = (navigator.language||'en').toLowerCase();
+  return navLang.startsWith('fr') ? 'fr' : 'en';
 }
-*{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; }
-body{
-  margin:0;
-  font-family:var(--font);
-  color:var(--text);
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(245,158,11,.20), transparent 60%),
-    radial-gradient(900px 500px at 90% 0%, rgba(34,197,94,.15), transparent 55%),
-    linear-gradient(180deg, var(--bg), #070a0e 60%, #06080b);
+
+function setLang(lang){
+  const dict = i18n[lang] || i18n.en;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(dict[key]) el.textContent = dict[key];
+  });
+  const btn = document.getElementById('langToggle');
+  if(btn) btn.textContent = lang==='fr' ? 'EN' : 'FR';
+  localStorage.setItem('nhk_lang', lang);
+  renderOrderPage();
 }
-a{ color:inherit; text-decoration:none; }
-img{ max-width:100%; display:block; }
-.container{ width: min(100% - 32px, var(--max)); margin:0 auto; }
-.skip-link{ position:absolute; left:-999px; width:1px; height:1px; overflow:hidden; }
-.skip-link:focus{ left:16px; top:16px; width:auto; height:auto; padding:10px 14px; background:var(--surface); border:1px solid var(--border); border-radius:12px; z-index:999; }
-header{ position:sticky; top:0; z-index:30; backdrop-filter: blur(10px); background: rgba(11,15,20,.60); border-bottom:1px solid var(--border); }
-.navbar{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:14px; }
-.brand{ display:flex; align-items:center; gap:12px; min-width: 210px; }
-.logo{ width:40px; height:40px; border-radius:12px; background: linear-gradient(135deg, var(--brand), var(--brand2)); box-shadow: 0 10px 30px rgba(245,158,11,.20); }
-.brand h1{ font-size:16px; line-height:1.1; margin:0; }
-.brand p{ margin:2px 0 0; font-size:12px; color:var(--muted); }
-nav ul{ list-style:none; display:flex; gap:10px; padding:0; margin:0; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
-nav a{ padding:10px 12px; border-radius:12px; color:var(--text); border:1px solid transparent; }
-nav a:hover{ border-color: var(--border); background: rgba(255,255,255,.04); }
-nav a[aria-current="page"]{ border-color: rgba(245,158,11,.35); background: rgba(245,158,11,.10); }
-.controls{ display:flex; align-items:center; gap:10px; }
-.lang-toggle, .btn{ border:1px solid var(--border); background: rgba(255,255,255,.04); color: var(--text); border-radius: 12px; padding:10px 12px; cursor:pointer; }
-.lang-toggle:hover, .btn:hover{ background: rgba(255,255,255,.07); }
-.btn.primary{ border-color: rgba(245,158,11,.45); background: linear-gradient(135deg, rgba(245,158,11,.20), rgba(34,197,94,.10)); }
-.btn.primary:hover{ background: linear-gradient(135deg, rgba(245,158,11,.28), rgba(34,197,94,.14)); }
-.hero{ padding: 54px 0 22px; }
-.hero-grid{ display:grid; grid-template-columns: 1.2fr .8fr; gap: 22px; align-items:stretch; }
-.hero-card{ border:1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
-.kicker{ display:inline-flex; align-items:center; gap:10px; color: var(--muted); font-size: 13px; border:1px solid var(--border); padding:8px 12px; border-radius: 999px; background: rgba(255,255,255,.03); }
-.kicker b{ color: var(--text); }
-.hero h2{ margin: 14px 0 10px; font-size: clamp(28px, 3vw, 42px); letter-spacing: -.02em; }
-.hero p{ margin: 0 0 18px; color: var(--muted); font-size: 16px; line-height: 1.55; }
-.hero-actions{ display:flex; gap:10px; flex-wrap:wrap; }
-.hero-aside{ border:1px solid var(--border); background: rgba(17,24,39,.55); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); display:flex; flex-direction:column; gap:14px; }
-.badge{ display:flex; gap:10px; align-items:flex-start; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.03); border:1px solid var(--border); }
-.badge .dot{ width:12px; height:12px; border-radius: 999px; background: var(--brand); margin-top:4px; box-shadow: 0 0 0 6px rgba(245,158,11,.12); }
-.badge h3{ margin:0; font-size:14px; }
-.badge p{ margin:4px 0 0; color:var(--muted); font-size:13px; line-height:1.4; }
-section{ padding: 26px 0; }
-.section-title{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:14px; }
-.section-title h3{ margin:0; font-size: 20px; }
-.section-title p{ margin:0; color:var(--muted); font-size: 13px; }
-.grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.card{ border:1px solid var(--border); background: rgba(255,255,255,.03); border-radius: var(--radius); padding: 18px; }
-.card h4{ margin:0 0 6px; }
-.card p{ margin:0; color:var(--muted); line-height:1.5; font-size:14px; }
-.pill{ display:inline-flex; gap:8px; align-items:center; font-size:12px; color: var(--muted); padding: 6px 10px; border-radius:999px; border:1px solid var(--border); background: rgba(255,255,255,.02); margin-top:12px; }
-.menu-list{ display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.menu-item{ border:1px solid var(--border); border-radius: var(--radius); background: rgba(255,255,255,.03); padding: 16px; }
-.menu-head{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
-.menu-item h4{ margin:0; }
-.price{ color: var(--brand); font-weight:700; }
-.menu-item p{ margin: 8px 0 0; color: var(--muted); font-size:14px; line-height:1.45; }
-.form{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.form .full{ grid-column: 1 / -1; }
-label{ display:block; font-size: 13px; color: var(--muted); margin:0 0 6px; }
-input, textarea, select{ width:100%; border-radius: 12px; border:1px solid var(--border); background: rgba(255,255,255,.03); color: var(--text); padding: 12px 12px; outline:none; }
-textarea{ min-height: 120px; resize:vertical; }
-input:focus, textarea:focus, select:focus{ border-color: rgba(245,158,11,.45); box-shadow: 0 0 0 6px rgba(245,158,11,.10); }
-footer{ border-top:1px solid var(--border); padding: 22px 0; color: var(--muted); font-size: 13px; }
-.footer-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-.note{ margin-top:10px; padding:12px 14px; border-radius: 14px; border:1px dashed rgba(245,158,11,.35); background: rgba(245,158,11,.06); color: var(--muted); font-size: 13px; }
-@media (max-width: 900px){ .hero-grid{ grid-template-columns: 1fr; } .grid{ grid-template-columns: 1fr; } .menu-list{ grid-template-columns: 1fr; } .brand{ min-width: auto; } }
+
+function initLang(){
+  setLang(getCurrentLang());
+  const btn = document.getElementById('langToggle');
+  if(btn){
+    btn.addEventListener('click', ()=>{
+      const next = getCurrentLang()==='fr' ? 'en' : 'fr';
+      setLang(next);
+    });
+  }
+}
+
+const products = [
+  { id:'biryani', name_en:'Chicken Biryani', name_fr:'Biryani au poulet', desc_en:'Fragrant rice, tender chicken, warm spices, served with raita.', desc_fr:'Riz parfumé, poulet tendre, épices douces, servi avec raita.', price:14.50 },
+  { id:'veg_curry', name_en:'Vegetable Curry', name_fr:'Curry de légumes', desc_en:'Seasonal vegetables simmered in a rich, aromatic sauce.', desc_fr:'Légumes de saison mijotés dans une sauce riche et aromatique.', price:12.50 },
+  { id:'daal', name_en:'Lentil Daal', name_fr:'Daal de lentilles', desc_en:'Slow-cooked lentils with gentle spices, comforting and hearty.', desc_fr:'Lentilles mijotées aux épices légères, généreux et réconfortant.', price:11.00 },
+  { id:'paratha', name_en:'Fresh Paratha', name_fr:'Paratha frais', desc_en:'Handmade flatbread, soft inside with a golden crust.', desc_fr:'Pain plat fait main, moelleux à l’intérieur et doré à l’extérieur.', price:2.50 }
+];
+
+const CART_KEY='nhk_cart';
+function loadCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY))||{}; } catch{ return {}; } }
+function saveCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); }
+function addToCart(id){ const c=loadCart(); c[id]=(c[id]||0)+1; saveCart(c); renderOrderPage(); }
+function removeFromCart(id){ const c=loadCart(); if(!c[id]) return; c[id]-=1; if(c[id]<=0) delete c[id]; saveCart(c); renderOrderPage(); }
+function clearCart(){ saveCart({}); renderOrderPage(); }
+function formatCHF(a){ return `CHF ${a.toFixed(2)}`; }
+function cartSummary(cart){
+  const lang=getCurrentLang();
+  const lines=[]; let total=0;
+  for(const [id,qty] of Object.entries(cart)){
+    const p=products.find(x=>x.id===id); if(!p) continue;
+    const name=lang==='fr'?p.name_fr:p.name_en;
+    const lineTotal=p.price*qty; total+=lineTotal;
+    lines.push(`${qty} × ${name} — ${formatCHF(lineTotal)}`);
+  }
+  return {lines,total};
+}
+
+function renderOrderPage(){
+  const productList=document.getElementById('productList');
+  const cartList=document.getElementById('cartList');
+  const cartCount=document.getElementById('cartCount');
+  const cartTotal=document.getElementById('cartTotal');
+  const orderSummaryEl=document.getElementById('orderSummary');
+  const clearBtn=document.getElementById('clearCartBtn');
+  if(!productList||!cartList||!cartCount||!cartTotal) return;
+  const lang=getCurrentLang();
+  const t=i18n[lang];
+  const cart=loadCart();
+  productList.innerHTML='';
+  products.forEach(p=>{
+    const name=lang==='fr'?p.name_fr:p.name_en;
+    const desc=lang==='fr'?p.desc_fr:p.desc_en;
+    const div=document.createElement('div');
+    div.className='menu-item';
+    div.innerHTML=`
+      <div class="menu-head"><h4>${name}</h4><span class="price">${formatCHF(p.price)}</span></div>
+      <p>${desc}</p>
+      <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; align-items:center;">
+        <button class="btn primary" type="button" data-add="${p.id}">${t.add}</button>
+        <button class="btn" type="button" data-remove="${p.id}">${t.remove}</button>
+      </div>`;
+    productList.appendChild(div);
+  });
+  const {lines,total}=cartSummary(cart);
+  const itemCount=Object.values(cart).reduce((a,b)=>a+b,0);
+  cartCount.textContent=String(itemCount);
+  cartTotal.textContent=formatCHF(total);
+  cartList.innerHTML='';
+  if(lines.length===0){
+    const empty=document.createElement('div');
+    empty.className='note';
+    empty.textContent=t.status_empty;
+    cartList.appendChild(empty);
+  } else {
+    lines.forEach(line=>{
+      const row=document.createElement('div');
+      row.style.cssText='display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.03)';
+      row.innerHTML=`<span>${line}</span>`;
+      cartList.appendChild(row);
+    });
+  }
+  if(orderSummaryEl){ orderSummaryEl.value = lines.join('
+') + (lines.length ? `
+
+TOTAL: ${formatCHF(total)}` : ''); }
+  productList.querySelectorAll('[data-add]').forEach(btn=>btn.addEventListener('click',()=>addToCart(btn.getAttribute('data-add'))));
+  productList.querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>removeFromCart(btn.getAttribute('data-remove'))));
+  if(clearBtn) clearBtn.onclick=clearCart;
+}
+
+function initOrderForm(){
+  const form=document.getElementById('orderForm');
+  const status=document.getElementById('orderStatus');
+  const submitBtn=document.getElementById('submitOrderBtn');
+  if(!form||!status||!submitBtn) return;
+  form.addEventListener('submit', async (e)=>{
+    const lang=getCurrentLang();
+    const t=i18n[lang];
+    const cart=loadCart();
+    const itemCount=Object.values(cart).reduce((a,b)=>a+b,0);
+    if(itemCount===0){ e.preventDefault(); status.style.display='block'; status.textContent=t.status_empty; return; }
+    e.preventDefault();
+    status.style.display='block'; status.textContent=t.status_sending; submitBtn.disabled=true;
+    try{
+      const data=new FormData(form);
+      const res=await fetch(form.action,{method:'POST', body:data, headers:{'Accept':'application/json'}});
+      if(res.ok){ status.textContent=t.status_sent; form.reset(); clearCart(); }
+      else{ status.textContent=t.status_error; }
+    }catch{ status.textContent=t.status_error; }
+    finally{ submitBtn.disabled=false; }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{ initLang(); renderOrderPage(); initOrderForm(); });
