@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Noor’s Home Kitchen | Contact</title><meta name="description" content="Contact Noor’s Home Kitchen." />
+<link rel="stylesheet" href="styles.css" /><script defer src="app.js"></script></head>
+<body><a class="skip-link" href="#main">Skip to content</a><header>
+  <div class="container navbar">
+    <a class="brand" href="index.html" aria-label="Noor’s Home Kitchen">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1 data-i18n="brand_name">Noor’s Home Kitchen</h1>
+        <p data-i18n="tagline">Homemade flavours, crafted with care</p>
+      </div>
+    </a>
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html" data-i18n="nav_home">nav_home</a></li>
+        <li><a href="menu.html" data-i18n="nav_menu">nav_menu</a></li>
+        <li><a href="about.html" data-i18n="nav_about">nav_about</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact" aria-current="page">nav_contact</a></li>
+        <li><a href="order.html" data-i18n="nav_order">nav_order</a></li>
+      </ul>
+    </nav>
+    <div class="controls">
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Toggle language">FR</button>
+      <a class="btn primary" href="order.html" data-i18n="nav_order">Order</a>
+    </div>
+  </div>
+</header>
+<main id="main"><section class="hero"><div class="container hero-card">
+<span class="kicker">📩 <b data-i18n="section_contact_sub">Message us and we’ll reply as soon as possible.</b></span>
+<h2 data-i18n="section_contact_title">Contact & orders</h2>
+<form class="form" action="mailto:info@noorshomekitchen.com" method="post" enctype="text/plain">
+  <div><label for="name" data-i18n="form_name">Name</label><input id="name" name="name" type="text" required /></div>
+  <div><label for="email" data-i18n="form_email">Email</label><input id="email" name="email" type="email" required /></div>
+  <div class="full"><label for="phone" data-i18n="form_phone">Phone (optional)</label><input id="phone" name="phone" type="tel" placeholder="+41 ..." /></div>
+  <div class="full"><label for="message" data-i18n="form_message">Message / Order details</label><textarea id="message" name="message" required></textarea></div>
+  <div class="full" style="display:flex; gap:10px; flex-wrap:wrap;"><button class="btn primary" type="submit" data-i18n="form_send">Send message</button><a class="btn" href="order.html" data-i18n="nav_order">Order</a></div>
+</form>
+<div class="note" data-i18n="contact_note">Tip: For faster ordering, include date/time, number of portions, dietary needs, and pickup/delivery preference.</div>
+</div></section></main>
+<footer><div class="container footer-row"><span>© <span id="year"></span> Noor’s Home Kitchen. <span data-i18n="footer_rights">All rights reserved.</span></span><span>info@noorshomekitchen.com</span></div>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script></footer></body></html>
